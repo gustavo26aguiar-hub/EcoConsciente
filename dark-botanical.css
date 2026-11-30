@@ -1995,29 +1995,70 @@ input {
 }
 
 @media (max-width: 520px) {
+  .hero {
+    padding-bottom: 22px;
+  }
+
+  .hero-media {
+    height: clamp(260px, 42svh, 340px);
+    min-height: 260px;
+  }
+
   .hero-copy {
     width: calc(100% - 32px);
     max-width: none;
     min-width: 0;
     margin: -42px 0 0;
     align-self: center;
+    padding: 22px 18px;
   }
 
-  .hero h1,
+  .hero h1 {
+    max-width: 100%;
+    margin: 16px 0 14px;
+    font-size: clamp(38px, 10.5vw, 46px);
+    line-height: 1;
+    overflow-wrap: break-word;
+  }
+
   .hero-copy > p {
     max-width: 100%;
+    font-size: 13px;
+    line-height: 1.55;
     overflow-wrap: break-word;
+  }
+
+  .hero-actions {
+    gap: 8px;
+    margin: 20px 0;
+  }
+
+  .hero-actions .button {
+    min-height: 44px;
+    padding: 10px 14px;
+  }
+
+  .hero-caption {
+    gap: 12px;
+    padding-top: 14px;
+  }
+
+  .caption-mark {
+    width: 40px;
+    height: 40px;
   }
 
   .photo-note {
     min-width: 0;
     flex-wrap: wrap;
     gap: 8px;
+    padding: 10px 12px;
+    font-size: 10px;
   }
 }
 
 @media (max-width: 480px) {
   .photo-note span:last-child {
-    display: none;
+    display: inline;
   }
 }
