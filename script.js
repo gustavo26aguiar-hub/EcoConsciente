@@ -29,18 +29,18 @@ document.addEventListener('DOMContentLoaded', () => {
     menuToggle.addEventListener('click', () => {
       const open = mainNav.classList.toggle('open');
       menuToggle.setAttribute('aria-expanded', String(open));
-      menuToggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+      menuToggle.setAttribute('aria-label', open ? 'Fechar navegação' : 'Abrir navegação');
     });
     $$('a', mainNav).forEach(link => link.addEventListener('click', () => {
       mainNav.classList.remove('open');
       menuToggle.setAttribute('aria-expanded', 'false');
-      menuToggle.setAttribute('aria-label', 'Abrir menu');
+      menuToggle.setAttribute('aria-label', 'Abrir navegação');
     }));
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && mainNav.classList.contains('open')) {
         mainNav.classList.remove('open');
         menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.setAttribute('aria-label', 'Abrir menu');
+        menuToggle.setAttribute('aria-label', 'Abrir navegação');
         menuToggle.focus();
       }
     });
@@ -138,52 +138,52 @@ document.addEventListener('DOMContentLoaded', () => {
     plastico: {
       category: 'MATERIAL · PLÁSTICO', title: 'Plástico',
       photo: 'images/material-plastic.jpg',
-      photoAlt: 'Fardos de garrafas PET reunidos em uma instalação de reciclagem',
-      photoCaption: 'Garrafas PET prensadas para reaproveitamento.',
-      intro: 'Embalagens, garrafas e frascos podem ser recicláveis quando o sistema local os recebe.',
-      how: 'Esvazie a embalagem, retire o excesso de restos de alimentos e, se possível, dê uma enxaguada rápida. Deixe secar.',
-      care: 'Não misture com resíduos orgânicos. Tampas, rótulos e plásticos flexíveis podem ter regras diferentes na coleta local.',
-      example: 'Exemplos: garrafas PET, frascos de produtos de limpeza e potes plásticos aceitos pelo serviço local.'
+      photoAlt: 'Garrafas plásticas prensadas para triagem',
+      photoCaption: 'Garrafas PET reunidas para reaproveitamento.',
+      intro: 'Muitas embalagens e frascos são recicláveis, mas a aceitação depende da coleta local.',
+      how: 'Esvazie, retire restos de comida e enxágue só se for necessário. Deixe secar antes de guardar.',
+      care: 'Plásticos flexíveis, tampas e rótulos podem ter regras próprias. Não misture com resíduos orgânicos.',
+      example: 'Garrafas PET, frascos de limpeza e potes plásticos aceitos pelo serviço local.'
     },
     papel: {
       category: 'MATERIAL · PAPEL', title: 'Papel',
       photo: 'images/material-paper.jpg',
-      photoAlt: 'Materiais de papel separados em uma instalação de reciclagem',
-      photoCaption: 'Papel recuperado segue para triagem e reaproveitamento.',
+      photoAlt: 'Papel e papelão reunidos para triagem',
+      photoCaption: 'Papel limpo e seco segue para triagem.',
       intro: 'Papel e papelão limpos e secos costumam ser aceitos na coleta seletiva.',
-      how: 'Separe folhas, caixas e jornais. Dobre caixas para ocupar menos espaço e mantenha tudo protegido da chuva.',
-      care: 'Papel engordurado, papel higiênico usado, guardanapos sujos e papel carbono geralmente não vão para a reciclagem comum.',
-      example: 'Exemplos: folhas de caderno, caixas de papelão, jornais e embalagens de papel limpas.'
+      how: 'Separe folhas, jornais e caixas. Dobre as caixas e mantenha tudo seco.',
+      care: 'Papel engordurado, guardanapos sujos, papel higiênico usado e papel carbono não vão para a reciclagem comum.',
+      example: 'Folhas de caderno, jornais, caixas de papelão e embalagens de papel limpas.'
     },
     vidro: {
       category: 'MATERIAL · VIDRO', title: 'Vidro',
       photo: 'images/material-glass.jpg',
-      photoAlt: 'Ponto de coleta de garrafas de vidro em Bishkek',
-      photoCaption: 'Pontos de coleta facilitam a destinação correta do vidro.',
-      intro: 'Garrafas e potes de vidro podem ser reciclados, mas precisam ser manuseados com atenção.',
-      how: 'Esvazie os recipientes e retire restos de alimentos. Não é necessário quebrar o vidro; mantenha as peças inteiras quando possível.',
-      care: 'Vidros quebrados devem ser embalados de forma segura e identificados para evitar acidentes. Espelhos, lâmpadas, cerâmicas e vidros especiais podem ter descarte diferente.',
-      example: 'Exemplos: garrafas de bebidas e potes de conserva, conforme as regras da coleta local.'
+      photoAlt: 'Garrafas de vidro reunidas em um ponto de coleta',
+      photoCaption: 'Pontos de entrega ajudam a dar destino ao vidro.',
+      intro: 'Garrafas e potes são aceitos em muitos sistemas, desde que preparados com cuidado.',
+      how: 'Esvazie e retire restos de alimentos. Mantenha as peças inteiras sempre que puder.',
+      care: 'Se quebrar, embale e identifique para evitar cortes. Espelhos, lâmpadas, cerâmicas e vidros especiais podem exigir outro destino.',
+      example: 'Garrafas de bebidas e potes de conserva aceitos pela coleta da sua região.'
     },
     metal: {
       category: 'MATERIAL · METAL', title: 'Metal',
       photo: 'images/material-metal.jpg',
-      photoAlt: 'Integrantes de uma base militar separando latas de alumínio para reciclagem',
-      photoCaption: 'Latas de alumínio podem voltar à cadeia produtiva.',
-      intro: 'Latas e embalagens metálicas são materiais com potencial de reciclagem.',
-      how: 'Esvazie latas e embalagens. Se possível, retire o excesso de resíduos e amasse apenas quando isso for seguro e aceito pelo serviço.',
-      care: 'Objetos cortantes precisam ser protegidos para não machucar quem faz a coleta. Aerossóis e embalagens pressurizadas exigem orientação específica.',
-      example: 'Exemplos: latas de alumínio, latas de aço e tampas metálicas.'
+      photoAlt: 'Latas de alumínio separadas para triagem',
+      photoCaption: 'Latas podem voltar à cadeia de produção.',
+      intro: 'Latas e outras embalagens metálicas podem ser recicladas quando a coleta local as recebe.',
+      how: 'Esvazie e retire o excesso de resíduos. Só amasse a lata se for seguro e ajudar no armazenamento.',
+      care: 'Proteja bordas cortantes. Aerossóis e recipientes pressurizados exigem orientação específica.',
+      example: 'Latas de alumínio ou aço e tampas metálicas aceitas pelo serviço local.'
     },
     organico: {
       category: 'RESÍDUO · ORGÂNICO', title: 'Resíduos orgânicos',
       photo: 'images/material-organic.jpg',
-      photoAlt: 'Composto orgânico dentro de uma composteira',
+      photoAlt: 'Composto orgânico em uma composteira',
       photoCaption: 'Resíduos orgânicos podem retornar ao solo pela compostagem.',
-      intro: 'Restos de frutas, verduras e outros resíduos de origem biológica podem ser destinados à compostagem quando houver estrutura adequada.',
-      how: 'Separe restos vegetais e cascas. Na compostagem doméstica, siga as orientações do método utilizado e equilibre materiais úmidos e secos.',
-      care: 'Carnes, laticínios, óleos e alimentos cozidos podem exigir manejo específico. Não descarte resíduos orgânicos em qualquer terreno ou bueiro.',
-      example: 'Exemplos: cascas de frutas, borra de café, folhas secas e restos vegetais adequados à composteira.'
+      intro: 'Restos vegetais podem virar composto quando há um método adequado de compostagem.',
+      how: 'Separe cascas, borra de café e folhas. Na composteira, siga as instruções do método e equilibre materiais úmidos e secos.',
+      care: 'Carnes, laticínios, óleo e comida cozida dependem do método adotado. Não despeje resíduos em bueiros ou terrenos.',
+      example: 'Cascas de frutas, borra de café e folhas secas adequadas à composteira.'
     }
   };
   $$('.material-button').forEach(button => button.addEventListener('click', () => {
@@ -242,12 +242,12 @@ document.addEventListener('DOMContentLoaded', () => {
       void progressMessage.offsetWidth;
       progressMessage.classList.add('progress-message-pop');
       progressMessage.textContent = completed === 7
-        ? 'Você concluiu os sete desafios. Que tal manter os hábitos que fizeram sentido?'
+        ? 'Você completou a semana. Escolha os hábitos que quer levar adiante.'
         : completed >= 4
-          ? 'Muito bom! Você já concluiu mais da metade do desafio.'
+          ? 'Você já passou da metade. Siga no ritmo que funciona para você.'
           : completed > 0
-            ? 'Bom começo. Continue no seu ritmo e marque os próximos dias.'
-            : 'Um passo de cada vez. Marque o primeiro desafio quando concluir.';
+            ? 'Boa largada. Marque outro desafio quando ele couber na sua rotina.'
+            : 'Escolha uma ação para começar e marque quando colocar em prática.';
     }
     try { localStorage.setItem(challengeStorageKey, JSON.stringify(challengeChecks.map(input => input.checked))); } catch (_) {}
   }
@@ -308,14 +308,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Quiz com feedback explicativo por pergunta
   const questions = [
-    { q: 'Qual atitude ajuda a evitar desperdício de alimentos?', a: ['Comprar mais do que será consumido', 'Planejar refeições e armazenar bem os alimentos', 'Jogar fora alimentos perto da validade sem verificar'], c: 1, e: 'Planejar compras e refeições ajuda a adquirir apenas o necessário e aproveitar melhor os alimentos.' },
-    { q: 'O que significa coleta seletiva?', a: ['Separar resíduos por tipo de material', 'Queimar o lixo em casa', 'Misturar todos os resíduos no mesmo saco'], c: 0, e: 'A separação por tipo facilita a triagem e pode encaminhar materiais para reciclagem, conforme a estrutura local.' },
-    { q: 'Qual é uma forma simples de economizar água?', a: ['Deixar a torneira aberta', 'Lavar calçadas com mangueira sempre', 'Fechar a torneira enquanto escova os dentes'], c: 2, e: 'Fechar a torneira durante atividades em que a água não é necessária evita desperdício.' },
-    { q: 'Antes de comprar algo novo, vale primeiro...', a: ['Verificar se realmente precisa', 'Comprar por impulso', 'Escolher o produto com mais embalagem'], c: 0, e: 'Pensar na necessidade, durabilidade e possibilidade de conserto ajuda a reduzir compras desnecessárias.' },
-    { q: 'Qual é a proposta principal da ODS 12?', a: ['Aumentar o consumo de produtos descartáveis', 'Assegurar padrões sustentáveis de consumo e produção', 'Substituir todas as atividades industriais'], c: 1, e: 'A ODS 12 faz parte da Agenda 2030 e trata de padrões sustentáveis de produção e consumo.' },
-    { q: 'O que deve ser feito com pilhas e baterias usadas?', a: ['Colocar junto com papel e plástico', 'Jogar em rios ou terrenos', 'Levar a pontos de coleta específicos'], c: 2, e: 'Pilhas e baterias podem conter substâncias que exigem manejo próprio. Procure pontos de entrega ou logística reversa.' },
-    { q: 'Qual opção representa reutilização?', a: ['Usar um pote de vidro limpo para guardar alimentos', 'Descartar um objeto que ainda funciona', 'Comprar outro item sem necessidade'], c: 0, e: 'Reutilizar é dar novo uso a um produto ou embalagem, prolongando sua vida útil.' },
-    { q: 'Quem tem responsabilidade pela sustentabilidade?', a: ['Somente os consumidores', 'Pessoas, empresas, governos e comunidades', 'Somente as escolas'], c: 1, e: 'As escolhas individuais importam, mas políticas públicas, produção responsável e participação coletiva também são fundamentais.' }
+    { q: 'O que ajuda a evitar desperdício antes mesmo de preparar a comida?', a: ['Conferir o que há em casa e planejar as refeições', 'Comprar mais porque o produto está em promoção', 'Escolher a embalagem maior sem saber quando será usada'], c: 0, correct: 'Ver o que já há em casa e planejar as refeições ajuda a comprar apenas o necessário e aproveitar melhor cada alimento.', incorrect: 'Uma promoção não evita desperdício se a comida não for usada. Primeiro, confira o que já há em casa e planeje as refeições.' },
+    { q: 'O que a coleta seletiva faz — e o que ela não garante?', a: ['A separação facilita a triagem, mas a destinação depende da coleta local', 'Todo material separado segue automaticamente para reciclagem', 'Materiais limpos podem ser reciclados mesmo quando o serviço local não os recebe'], c: 0, correct: 'Separar facilita a triagem, mas a reciclagem depende dos materiais aceitos e do serviço disponível em cada local.', incorrect: 'A separação é importante, mas não garante sozinha a reciclagem. As regras e a estrutura de coleta variam de uma cidade para outra.' },
+    { q: 'Ao escovar os dentes, qual hábito reduz o uso de água sem atrapalhar a higiene?', a: ['Deixar a torneira correr para enxaguar aos poucos', 'Fechar a torneira e abrir só na hora de enxaguar', 'Lavar a pia com água corrente depois da escovação'], c: 1, correct: 'Com a torneira fechada durante a escovação, a água fica disponível para o momento em que você realmente precisa dela.', incorrect: 'A água corrente sem necessidade aumenta o consumo. Fechar a torneira durante a escovação mantém a higiene e evita esse desperdício.' },
+    { q: 'Antes de comprar algo novo, qual escolha pode prolongar o uso do que você já tem?', a: ['Ver se um objeto que já possui pode ser reparado ou cumprir a mesma função', 'Comprar o modelo mais novo porque promete maior eficiência', 'Escolher o item em promoção antes de comparar com o que já tem'], c: 0, correct: 'Verificar se algo pode ser reaproveitado ou consertado evita uma compra desnecessária e prolonga sua vida útil.', incorrect: 'Uma novidade ou um desconto não tornam a compra necessária. Vale começar pelo que você já tem e pela possibilidade de conserto.' },
+    { q: 'A ODS 12, da Agenda 2030, trata de quê?', a: ['Ampliar a produção de itens descartáveis para facilitar o acesso', 'Promover padrões mais responsáveis de consumo e produção', 'Tratar a reciclagem como única etapa necessária da gestão de resíduos'], c: 1, correct: 'A ODS 12 propõe padrões sustentáveis de consumo e produção, com atenção ao uso de recursos e à redução de desperdícios.', incorrect: 'A meta vai além da reciclagem: também envolve como os produtos são feitos, os recursos usados e o que pode ser evitado.' },
+    { q: 'Qual é o destino adequado para pilhas e baterias usadas?', a: ['A coleta comum, junto aos recicláveis', 'Um ponto de entrega que receba esse tipo de resíduo', 'O lixo comum, desde que estejam bem embaladas'], c: 1, correct: 'Pontos de entrega e sistemas de logística reversa recebem esses materiais para uma destinação adequada. Consulte as opções da sua região.', incorrect: 'Mesmo embaladas, pilhas e baterias não devem ir para a coleta comum. Procure um ponto de entrega que as receba.' },
+    { q: 'Qual exemplo mostra reutilização, e não reciclagem?', a: ['Usar um pote limpo e intacto para guardar alimentos secos', 'Encaminhar o pote para virar matéria-prima em uma instalação', 'Trocar o pote por um organizador novo e descartar o antigo'], c: 0, correct: 'Ao dar outro uso ao pote sem transformar o material, você prolonga a vida útil do objeto: isso é reutilizar.', incorrect: 'Reutilizar é usar o mesmo objeto novamente. Transformar o material é reciclar; descartá-lo encerra o uso.' },
+    { q: 'Como dividir a responsabilidade por padrões mais sustentáveis de produção e consumo?', a: ['Consumidores fazem escolhas, mas empresas e governos não têm responsabilidade direta', 'Só políticas públicas podem influenciar produção e consumo', 'Pessoas, empresas, governos e comunidades têm papéis diferentes e complementares'], c: 2, correct: 'As escolhas individuais contam, mas produção, políticas públicas e ações comunitárias também influenciam os resultados.', incorrect: 'Nenhum grupo resolve esse desafio sozinho. Consumidores, empresas, governos e comunidades têm papéis diferentes e complementares.' }
   ];
   let currentQuestion = 0;
   let score = 0;
@@ -338,7 +338,7 @@ document.addEventListener('DOMContentLoaded', () => {
       quizCard.classList.add('quiz-enter');
       const item = questions[currentQuestion];
       answered = false;
-      counter.textContent = `PERGUNTA ${currentQuestion + 1} DE ${questions.length}`;
+      counter.textContent = `Pergunta ${currentQuestion + 1} de ${questions.length}`;
       scoreLabel.textContent = `${score} ${score === 1 ? 'acerto' : 'acertos'}`;
       bar.style.width = `${(currentQuestion + 1) / questions.length * 100}%`;
       question.textContent = item.q;
@@ -363,10 +363,10 @@ document.addEventListener('DOMContentLoaded', () => {
           feedback.classList.add('feedback-enter');
           if (index === item.c) {
             score++;
-            feedback.innerHTML = `<strong>Resposta correta.</strong> ${item.e}`;
+            feedback.innerHTML = `<strong>É isso.</strong> ${item.correct}`;
           } else {
             button.classList.add('incorrect');
-            feedback.innerHTML = `<strong>Não foi dessa vez.</strong> ${item.e}`;
+            feedback.innerHTML = `<strong>Vale revisar.</strong> ${item.incorrect}`;
           }
           scoreLabel.textContent = `${score} ${score === 1 ? 'acerto' : 'acertos'}`;
           next.disabled = false;
@@ -374,19 +374,26 @@ document.addEventListener('DOMContentLoaded', () => {
         answers.appendChild(button);
       });
       next.disabled = true;
-      next.textContent = currentQuestion === questions.length - 1 ? 'Ver resultado →' : 'Próxima pergunta →';
+      next.textContent = currentQuestion === questions.length - 1 ? 'Ver meu resultado →' : 'Continuar →';
     }
 
     function showResult() {
-      const rate = score / questions.length;
-      const heading = rate === 1 ? 'Mandou muito bem!' : rate >= .625 ? 'Bom trabalho!' : 'Continue aprendendo!';
-      const message = rate === 1
-        ? 'Você acertou todas. Continue compartilhando informações e atitudes responsáveis.'
-        : rate >= .625
-          ? 'Você já reconhece várias práticas sustentáveis. Revise as explicações para aprofundar.'
-          : 'O quiz é uma oportunidade de aprender. Leia as explicações e tente novamente quando quiser.';
+      const heading = score === questions.length
+        ? 'Você conectou os pontos.'
+        : score >= 6
+          ? 'Boa leitura dos impactos.'
+          : score >= 3
+            ? 'Uma boa base para aprofundar.'
+            : 'Um ponto de partida para explorar.';
+      const message = score === questions.length
+        ? 'Você reconheceu as práticas e os limites envolvidos. As explicações ajudam a levar esse olhar para outras escolhas.'
+        : score >= 6
+          ? 'Você já identifica várias relações entre consumo e ambiente. Reveja os comentários das questões que ficaram em dúvida.'
+          : score >= 3
+            ? 'Algumas situações ainda podem surpreender. Leia os comentários: eles mostram por que cada escolha faz diferença.'
+            : 'Comece pelas explicações de cada resposta. Elas ajudam a reconhecer o impacto de escolhas comuns, sem exigir conhecimento prévio.';
       quizCard.classList.remove('quiz-enter', 'quiz-answer-correct', 'quiz-answer-wrong');
-      quizCard.innerHTML = `<div class="quiz-result-final"><span class="eyebrow">RESULTADO DO QUIZ</span><h3>${heading}</h3><p class="quiz-result-score">${score} de ${questions.length} acertos</p><p>${message}</p><button class="button button-dark" id="quizAgain" type="button">Refazer quiz ↻</button></div>`;
+      quizCard.innerHTML = `<div class="quiz-result-final"><span class="eyebrow">RESULTADO DO QUIZ</span><h3>${heading}</h3><p class="quiz-result-score">${score} de ${questions.length} acertos</p><p>${message}</p><button class="button button-dark" id="quizAgain" type="button">Refazer o quiz ↻</button></div>`;
       quizCard.classList.add('quiz-result-enter');
       $('#quizAgain', quizCard).addEventListener('click', () => {
         currentQuestion = 0;
