@@ -3,8 +3,31 @@ EcoConsciente — publicação e fotografias
 As fotografias usadas pelo site ficam na pasta images/ e são carregadas localmente. Mantenha essa pasta junto dos arquivos da página para que as imagens também funcionem sem depender de um serviço externo.
 
 PUBLICAÇÃO NO GITHUB PAGES:
-1. Envie index.html, style.css, reforma.css, script.js e a pasta images/ para a raiz do repositório.
+1. Envie index.html, style.css, reforma.css, dark-botanical.css, script.js e a pasta images/ para a raiz do repositório.
 2. Aguarde a publicação do GitHub Pages e atualize o site.
+
+FOTOGRAFIAS ATIVAS — REDESIGN DARK BOTANICAL:
+- planta-editorial.jpg — fotografia Unsplash, licença Unsplash: https://images.unsplash.com/photo-1497250681960-ef046c08a56e
+- hero-forest.jpg — “Dense forest canopy and understory at Shivapuri hills”, Krishna k. sahh, CC0: https://commons.wikimedia.org/wiki/File:Dense_forest_canopy_and_understory_at_Shivapuri_hills.jpg
+- waterfall-forest.jpg — “Beech Forest (AU), Great Otway National Park, Beauchamp Falls”, Dietmar Rabich, CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:Beech_Forest_(AU),_Great_Otway_National_Park,_Beauchamp_Falls_--_2019_--_1271.jpg
+- community-garden.jpg — “People's Garden Planting”, USDAgov, domínio público: https://commons.wikimedia.org/wiki/File:2016_People%27s_Garden_Planting_(20160405-AMS-SLS-0063).jpg
+- solar-panels.jpg — “A Solar Panel at the CSIRO Energy Centre”, CSIRO, CC BY 3.0: https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_2142_A_Solar_Panel_at_the_CSIRO_Energy_Centre.jpg
+- recycling-facility.jpg — “Greenville Public Works, ECVC Recycling Sorting facility - 26”, Greenville, NC, domínio público: https://commons.wikimedia.org/wiki/File:Greenville_Public_Works,_ECVC_Recycling_Sorting_facility_-_26.jpg
+- community-planting.jpg — “Volunteers carry trees to planting sites”, USFWS/Southeast, domínio público: https://commons.wikimedia.org/wiki/File:Volunteers_carry_trees_to_planting_sites_(37287300136).jpg
+- wind-mountains.jpg — “Wind Power Mountains”, Tiago Geraldo, CC BY 3.0: https://commons.wikimedia.org/wiki/File:Wind_Power_Mountains_(176164307).jpeg
+- forest-creek.jpg — “Gütenbach, Teichschlucht”, Dietmar Rabich, CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:G%C3%BCtenbach,_Teichschlucht_--_2025_--_7668.jpg
+- biodiversity-deer.jpg — fotografia Unsplash, ID photo-1472396961693-142e6e269027, licença Unsplash: https://unsplash.com/license
+- material-plastic.jpg — “Bales of PET bottles stacked”, Grendelkhan, CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:Bales_of_PET_bottles_stacked.jpg
+- material-paper.jpg — “Paper recycling facility in Ebisunishi”, Syced, CC0: https://commons.wikimedia.org/wiki/File:Paper_recycling_facility_in_Ebisunishi.jpg
+- material-glass.jpg — “E8085-Bishkek-glass-bottle-collection-point”, Vmenkov, CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:E8085-Bishkek-glass-bottle-collection-point.jpg
+- material-metal.jpg — “Make a difference, Understanding Pendleton's recycling program”, Lance Cpl. Michelle Brinn, domínio público: https://commons.wikimedia.org/wiki/File:Make_a_difference,_Understanding_Pendleton%27s_recycling_program_DVIDS536227.jpg
+- material-organic.jpg — “Compost bin with compost”, Niwrat, CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:Compost_bin_with_compost.jpg
+
+ELEMENTOS DECORATIVOS:
+- fern-frond.svg — ilustração vetorial original do EcoConsciente, criada para este redesign.
+
+PALETA:
+- Dark Forest Greens — SchemeColor: https://www.schemecolor.com/dark-forest-greens-color-combination.php
 
 FONTES DAS FOTOGRAFIAS UNSPLASH:
 - floresta-editorial.jpg — https://images.unsplash.com/photo-1511497584788-876760111969
