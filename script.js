@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Revelações progressivas: cada elemento anima apenas na primeira entrada.
-  const revealTargets = $$('.section-head, .intro-band, .pillar-card, .feature-row, .topic-grid article, .gallery-photo, .ods-panel, .recycle-tool, .myth-list details, .data-intro, .data-card, .data-caveat, .challenge-item, .progress-card, .calculator, .estimate-note, .quiz-card, .quiz-aside, .source-list a, .closing-band');
+  const revealTargets = $$('.section-head, .intro-band, .pillar-card, .feature-row, .topic-grid article, .gallery-photo, .ods-panel, .recycle-tool, .myth-list details, .data-intro, .data-card, .data-caveat, .challenge-item, .progress-card, .calculator, .estimate-note, .quiz-card, .quiz-aside, .source-list a, .benefit-card, .closing-band');
   if ('IntersectionObserver' in window) {
     const revealObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -103,16 +103,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Movimento parallax mínimo na fotografia principal, sem afetar o layout.
   const heroMedia = $('.hero-media');
+  const botanicalOrnaments = $$('.botanical-parallax');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (heroMedia && !reduceMotion && window.matchMedia('(min-width: 761px)').matches) {
+  if ((heroMedia || botanicalOrnaments.length) && !reduceMotion && window.matchMedia('(min-width: 761px)').matches) {
     let parallaxTicking = false;
     window.addEventListener('scroll', () => {
       if (parallaxTicking) return;
       parallaxTicking = true;
       requestAnimationFrame(() => {
-        const rect = heroMedia.getBoundingClientRect();
-        const offset = Math.max(-10, Math.min(10, (rect.top - window.innerHeight / 2) * -0.018));
-        heroMedia.style.setProperty('--hero-parallax', `${offset}px`);
+        if (heroMedia) {
+          const rect = heroMedia.getBoundingClientRect();
+          const offset = Math.max(-10, Math.min(10, (rect.top - window.innerHeight / 2) * -0.018));
+          heroMedia.style.setProperty('--hero-parallax', `${offset}px`);
+        }
+        botanicalOrnaments.forEach(ornament => {
+          const rect = ornament.getBoundingClientRect();
+          const offset = Math.max(-24, Math.min(24, (rect.top - window.innerHeight / 2) * -0.035));
+          ornament.style.setProperty('--foliage-shift', `${offset}px`);
+        });
         parallaxTicking = false;
       });
     }, { passive: true });
@@ -129,9 +137,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const materials = {
     plastico: {
       category: 'MATERIAL · PLÁSTICO', title: 'Plástico',
-      photo: 'images/reciclagem-plastico.jpg',
-      photoAlt: 'Fardos de garrafas PET compactadas para reciclagem',
-      photoCaption: 'Garrafas plásticas reunidas para reaproveitamento.',
+      photo: 'images/material-plastic.jpg',
+      photoAlt: 'Fardos de garrafas PET reunidos em uma instalação de reciclagem',
+      photoCaption: 'Garrafas PET prensadas para reaproveitamento.',
       intro: 'Embalagens, garrafas e frascos podem ser recicláveis quando o sistema local os recebe.',
       how: 'Esvazie a embalagem, retire o excesso de restos de alimentos e, se possível, dê uma enxaguada rápida. Deixe secar.',
       care: 'Não misture com resíduos orgânicos. Tampas, rótulos e plásticos flexíveis podem ter regras diferentes na coleta local.',
@@ -139,9 +147,9 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     papel: {
       category: 'MATERIAL · PAPEL', title: 'Papel',
-      photo: 'images/reciclagem-papel.jpg',
-      photoAlt: 'Jornais e papéis separados para coleta seletiva',
-      photoCaption: 'Papel limpo e seco, pronto para a coleta.',
+      photo: 'images/material-paper.jpg',
+      photoAlt: 'Materiais de papel separados em uma instalação de reciclagem',
+      photoCaption: 'Papel recuperado segue para triagem e reaproveitamento.',
       intro: 'Papel e papelão limpos e secos costumam ser aceitos na coleta seletiva.',
       how: 'Separe folhas, caixas e jornais. Dobre caixas para ocupar menos espaço e mantenha tudo protegido da chuva.',
       care: 'Papel engordurado, papel higiênico usado, guardanapos sujos e papel carbono geralmente não vão para a reciclagem comum.',
@@ -149,9 +157,9 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     vidro: {
       category: 'MATERIAL · VIDRO', title: 'Vidro',
-      photo: 'images/reciclagem-vidro.jpg',
-      photoAlt: 'Pontos de coleta para vidro e plástico em uma área verde',
-      photoCaption: 'Recipientes separados facilitam a triagem.',
+      photo: 'images/material-glass.jpg',
+      photoAlt: 'Ponto de coleta de garrafas de vidro em Bishkek',
+      photoCaption: 'Pontos de coleta facilitam a destinação correta do vidro.',
       intro: 'Garrafas e potes de vidro podem ser reciclados, mas precisam ser manuseados com atenção.',
       how: 'Esvazie os recipientes e retire restos de alimentos. Não é necessário quebrar o vidro; mantenha as peças inteiras quando possível.',
       care: 'Vidros quebrados devem ser embalados de forma segura e identificados para evitar acidentes. Espelhos, lâmpadas, cerâmicas e vidros especiais podem ter descarte diferente.',
@@ -159,9 +167,9 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     metal: {
       category: 'MATERIAL · METAL', title: 'Metal',
-      photo: 'images/reciclagem-metal.jpg',
-      photoAlt: 'Caixas de separação para latas de alumínio e embalagens',
-      photoCaption: 'Latas e embalagens metálicas têm coleta própria.',
+      photo: 'images/material-metal.jpg',
+      photoAlt: 'Integrantes de uma base militar separando latas de alumínio para reciclagem',
+      photoCaption: 'Latas de alumínio podem voltar à cadeia produtiva.',
       intro: 'Latas e embalagens metálicas são materiais com potencial de reciclagem.',
       how: 'Esvazie latas e embalagens. Se possível, retire o excesso de resíduos e amasse apenas quando isso for seguro e aceito pelo serviço.',
       care: 'Objetos cortantes precisam ser protegidos para não machucar quem faz a coleta. Aerossóis e embalagens pressurizadas exigem orientação específica.',
@@ -169,9 +177,9 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     organico: {
       category: 'RESÍDUO · ORGÂNICO', title: 'Resíduos orgânicos',
-      photo: 'images/reciclagem-organico.jpg',
-      photoAlt: 'Resíduos de folhas e galhos em uma pilha de compostagem',
-      photoCaption: 'Restos vegetais podem voltar ao solo pela compostagem.',
+      photo: 'images/material-organic.jpg',
+      photoAlt: 'Composto orgânico dentro de uma composteira',
+      photoCaption: 'Resíduos orgânicos podem retornar ao solo pela compostagem.',
       intro: 'Restos de frutas, verduras e outros resíduos de origem biológica podem ser destinados à compostagem quando houver estrutura adequada.',
       how: 'Separe restos vegetais e cascas. Na compostagem doméstica, siga as orientações do método utilizado e equilibre materiais úmidos e secos.',
       care: 'Carnes, laticínios, óleos e alimentos cozidos podem exigir manejo específico. Não descarte resíduos orgânicos em qualquer terreno ou bueiro.',
@@ -331,7 +339,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const item = questions[currentQuestion];
       answered = false;
       counter.textContent = `PERGUNTA ${currentQuestion + 1} DE ${questions.length}`;
-      scoreLabel.textContent = `${score} acertos`;
+      scoreLabel.textContent = `${score} ${score === 1 ? 'acerto' : 'acertos'}`;
       bar.style.width = `${(currentQuestion + 1) / questions.length * 100}%`;
       question.textContent = item.q;
       feedback.textContent = '';
@@ -360,7 +368,7 @@ document.addEventListener('DOMContentLoaded', () => {
             button.classList.add('incorrect');
             feedback.innerHTML = `<strong>Não foi dessa vez.</strong> ${item.e}`;
           }
-          scoreLabel.textContent = `${score} acertos`;
+          scoreLabel.textContent = `${score} ${score === 1 ? 'acerto' : 'acertos'}`;
           next.disabled = false;
         });
         answers.appendChild(button);
