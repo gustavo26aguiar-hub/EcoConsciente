@@ -1,9 +1,22 @@
-EcoConsciente — pacote corrigido para GitHub Pages
+EcoConsciente — publicação e fotografias
 
-As quatro imagens internas foram incorporadas ao index.html para evitar imagens quebradas caso a pasta images seja esquecida durante o envio ao GitHub. A pasta images/ também está incluída no projeto. A imagem principal (hero) foi preservada.
+As fotografias usadas pelo site ficam na pasta images/ e são carregadas localmente. Mantenha essa pasta junto dos arquivos da página para que as imagens também funcionem sem depender de um serviço externo.
 
-PUBLICAÇÃO:
-1. Extraia este ZIP.
-2. Abra a pasta EcoConsciente.
-3. Envie TODO o conteúdo dela para a raiz do repositório GitHub: index.html, style.css, script.js, LEIA-ME.txt e images/.
-4. Aguarde a publicação do GitHub Pages e atualize o site com Ctrl + F5.
+PUBLICAÇÃO NO GITHUB PAGES:
+1. Envie index.html, style.css, reforma.css, script.js e a pasta images/ para a raiz do repositório.
+2. Aguarde a publicação do GitHub Pages e atualize o site.
+
+FONTES DAS FOTOGRAFIAS UNSPLASH:
+- floresta-editorial.jpg — https://images.unsplash.com/photo-1511497584788-876760111969
+- planta-editorial.jpg — https://images.unsplash.com/photo-1497250681960-ef046c08a56e
+- comunidade-editorial.jpg — https://images.unsplash.com/photo-1511632765486-a01980e01a18
+- paisagem-editorial.jpg — https://images.unsplash.com/photo-1472214103451-9374bd1c798e
+
+FOTOGRAFIAS POR MATERIAL (WIKIMEDIA COMMONS):
+- reciclagem-plastico.jpg — “Bales of PET bottles closeup”, Grendelkhan, CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:Bales_of_PET_bottles_closeup.jpg
+- reciclagem-papel.jpg — “Paper recycling in Switzerland2”, Parpan05, CC BY 4.0: https://commons.wikimedia.org/wiki/File:Paper_recycling_in_Switzerland2.jpeg
+- reciclagem-vidro.jpg — “Glass and plastic recycling 065 ubt”, Tomasz Sienicki, CC BY 3.0: https://commons.wikimedia.org/wiki/File:Glass_and_plastic_recycling_065_ubt.JPG
+- reciclagem-metal.jpg — “Recycling boxes of Aluminum cans and Foam trays and Milk cartons in Japan 2007”, Gilgongo, CC BY 2.0: https://commons.wikimedia.org/wiki/File:Recycling_boxes_of_Aluminum_cans_and_Foam_trays_and_Milk_cartons_in_Japan_2007.jpg
+- reciclagem-organico.jpg — “Compost pile”, Ksd5, CC0: https://commons.wikimedia.org/wiki/File:Compost_pile.JPG
+
+As imagens Commons são exibidas com enquadramento responsivo no site.
