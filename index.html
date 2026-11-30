@@ -3,29 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="EcoConsciente: sustentabilidade, consumo consciente e ferramentas práticas para estudantes.">
   <meta name="theme-color" content="#343A36">
   <title>EcoConsciente</title>
-  <link rel="stylesheet" href="style.css?v=32269356">
 </head>
 <body>
-  <main id="conteudo" aria-live="polite">Restaurando o conteúdo completo do EcoConsciente…</main>
+  <p id="status" role="status">Carregando o EcoConsciente…</p>
   <script>
-    fetch("https://raw.githubusercontent.com/gustavo26aguiar-hub/EcoConsciente/32269356f8159e43e910b503667b79bf976fe084/index.html")
-      .then(function (response) {
-        if (!response.ok) throw new Error("Não foi possível restaurar o HTML original.");
-        return response.text();
-      })
-      .then(function (html) {
+    (async function () {
+      var status = document.getElementById('status');
+      try {
+        var response = await fetch('https://api.github.com/repos/gustavo26aguiar-hub/EcoConsciente/contents/index.html?ref=32269356f8159e43e910b503667b79bf976fe084');
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        var file = await response.json();
+        var binary = atob(file.content.replace(/\s/g, ''));
+        var bytes = Uint8Array.from(binary, function (char) { return char.charCodeAt(0); });
+        var html = new TextDecoder('utf-8').decode(bytes);
         html = html.replace('<link rel="stylesheet" href="style.css">', '<link rel="stylesheet" href="style.css?v=32269356">');
         html = html.replace('<meta name="theme-color" content="#294b38">', '<meta name="theme-color" content="#343A36">');
         document.open();
         document.write(html);
         document.close();
-      })
-      .catch(function () {
-        document.getElementById("conteudo").textContent = "Não foi possível carregar o site. Atualize a página em instantes.";
-      });
+      } catch (error) {
+        status.textContent = 'Não foi possível carregar o conteúdo automaticamente. Tente recarregar a página ou acesse o repositório EcoConsciente no GitHub.';
+      }
+    }());
   </script>
 </body>
 </html>
