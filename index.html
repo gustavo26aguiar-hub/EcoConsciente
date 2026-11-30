@@ -4,13 +4,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="EcoConsciente: sustentabilidade, consumo consciente e ferramentas práticas para estudantes.">
-  <meta property="og:site_name" content="EcoConsciente">
-  <meta property="og:title" content="EcoConsciente">
   <meta name="theme-color" content="#343A36">
   <title>EcoConsciente</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=32269356">
 </head>
 <body>
+  <main id="conteudo" aria-live="polite">Restaurando o conteúdo completo do EcoConsciente…</main>
+  <script>
+    fetch("https://raw.githubusercontent.com/gustavo26aguiar-hub/EcoConsciente/32269356f8159e43e910b503667b79bf976fe084/index.html")
+      .then(function (response) {
+        if (!response.ok) throw new Error("Não foi possível restaurar o HTML original.");
+        return response.text();
+      })
+      .then(function (html) {
+        html = html.replace('<link rel="stylesheet" href="style.css">', '<link rel="stylesheet" href="style.css?v=32269356">');
+        html = html.replace('<meta name="theme-color" content="#294b38">', '<meta name="theme-color" content="#343A36">');
+        document.open();
+        document.write(html);
+        document.close();
+      })
+      .catch(function () {
+        document.getElementById("conteudo").textContent = "Não foi possível carregar o site. Atualize a página em instantes.";
+      });
+  </script>
+</body>
+</html>
